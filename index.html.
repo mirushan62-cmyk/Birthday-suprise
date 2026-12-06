@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8cce5">
+
+<title>Naima's Magical World 🎀</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+ --pink:#ff8fc5;
+ --blue:#9acaff;
+ --purple:#bca5ff;
+ --white:#fff;
+}
+
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+html {
+ scroll-behavior:smooth;
+}
+
+body {
+ font-family:'Poppins',sans-serif;
+ color:white;
+ background:linear-gradient(140deg,#ffb8d9,#a9d8ff,#d7baff);
+ overflow-x:hidden;
+}
+
+button {
+ font-family:inherit;
+ cursor:pointer;
+ border:none;
+}
+
+section {
+ min-height:100vh;
+ padding:90px 22px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ position:relative;
+ overflow:hidden;
+}
+
+h1,h2 {
+ font-family:'Playfair Display',serif;
+}
+
+h1 {
+ font-size:clamp(42px,10vw,75px);
+ text-shadow:0 0 25px #ff73bd;
+}
+
+h2 {
+ font-size:clamp(30px,7vw,45px);
+ margin-bottom:25px;
+}
+
+p {
+ line-height:1.8;
+}
+
+button {
+ padding:14px 25px;
+ border-radius:40px;
+ color:white;
+ background:linear-gradient(45deg,#ff75b9,#a68bff);
+ box-shadow:0 5px 20px #d18bbd;
+ margin:10px;
+ font-size:15px;
+ transition:.3s;
+}
+
+button:active {
+ transform:scale(.92);
+}
+
+.glass {
+ background:rgba(255,255,255,.20);
+ border:1px solid rgba(255,255,255,.55);
+ backdrop-filter:blur(15px);
+ border-radius:25px;
+ padding:25px;
+ box-shadow:0 10px 35px rgba(125,90,150,.15);
+ width:min(100%,500px);
+}
+
+.small {
+ font-size:13px;
+ opacity:.85;
+}
+
+#musicBtn {
+ position:fixed;
+ top:15px;
+ right:12px;
+ z-index:100;
+ background:rgba(255,255,255,.35);
+ border:1px solid white;
+}
+
+#progress {
+ position:fixed;
+ top:0;
+ left:0;
+ height:4px;
+ width:0;
+ background:white;
+ z-index:200;
+}
+
+#stars,#confetti {
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:1;
+}
+
+.star {
+ position:absolute;
+ animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+ from {opacity:.2;transform:scale(.7)}
+ to {opacity:1;transform:scale(1.3)}
+}
+
+.balloon {
+ position:fixed;
+ bottom:-100px;
+ font-size:35px;
+ animation:floatUp 12s linear forwards;
+ pointer-events:none;
+ z-index:2;
+}
+
+@keyframes floatUp {
+ to {transform:translateY(-120vh) rotate(25deg);opacity:0}
+}
+
+.hero {
+ background:linear-gradient(145deg,#ffacd4,#9bcfff,#cbb2ff);
+}
+
+.hero-content {
+ position:relative;
+ z-index:3;
+}
+
+.hero p {
+ margin-top:20px;
+}
+
+.envelope {
+ font-size:100px;
+ cursor:pointer;
+ animation:bounce 2s infinite;
+ margin:25px;
+}
+
+@keyframes bounce {
+ 50% {transform:translateY(-18px)}
+}
+
+.hidden {
+ display:none!important;
+}
+
+.chapter {
+ background:linear-gradient(150deg,#e5b5e9,#a8d9ff);
+}
+
+.countdown {
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ margin:25px 0;
+}
+
+.timebox {
+ background:rgba(255,255,255,.25);
+ border:1px solid white;
+ border-radius:15px;
+ padding:15px;
+ min-width:75px;
+}
+
+.timebox strong {
+ display:block;
+ font-size:25px;
+}
+
+.gift-grid {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(110px,1fr));
+ gap:15px;
+ width:min(100%,430px);
+}
+
+.gift {
+ font-size:48px;
+ padding:20px;
+ background:rgba(255,255,255,.25);
+ border:1px solid white;
+ border-radius:20px;
+}
+
+.message {
+ font-family:'Playfair Display',serif;
+ font-size:22px;
+ line-height:1.7;
+}
+
+.wishes {
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+ width:min(100%,430px);
+}
+
+.wish {
+ padding:15px 8px;
+ border-radius:15px;
+ background:rgba(255,255,255,.22);
+ border:1px solid white;
+ font-size:14px;
+}
+
+.game-star {
+ font-size:40px;
+ position:absolute;
+ cursor:pointer;
+}
+
+.cake {
+ font-size:100px;
+ animation:bounce 2s infinite;
+}
+
+footer {
+ padding:35px 15px;
+ text-align:center;
+ background:rgba(255,255,255,.12);
+}
+
+#secret {
+ font-size:20px;
+ line-height:1.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="progress"></div>
+<div id="stars"></div>
+<div id="confetti"></div>
+
+<button id="musicBtn" onclick="toggleMusic()">🎵 Music OFF</button>
+
+<!-- CHAPTER 1 -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<p>✨ A magical little universe created for someone special ✨</p>
+
+<br>
+
+<h1>Happy Birthday<br>Naima 🎀</h1>
+
+<p>Welcome to your own magical world.</p>
+
+<div class="envelope" onclick="openEnvelope()">💌</div>
+
+<div class="glass hidden" id="openingLetter">
+
+<h2>Hey, Idiot! 💗</h2>
+
+<p>
+Guess what? Today is all about you!
+<br><br>
+I created a little world full of surprises,
+beautiful wishes and happiness.
+<br><br>
+Are you ready for your adventure?
+</p>
+
+<button onclick="goTo('countdown')">Let's Begin ✨</button>
+
+</div>
+
+<button onclick="openEnvelope()">Open Your Surprise 💌</button>
+
+</div>
+
+</section>
+
+<!-- CHAPTER 2 -->
+
+<section class="chapter" id="countdown">
+
+<h2>Something Special Is Coming 🎂</h2>
+
+<p>Your birthday countdown!</p>
+
+<div class="countdown">
+
+<div class="timebox"><strong id="days">00</strong>Days</div>
+<div class="timebox"><strong id="hours">00</strong>Hours</div>
+<div class="timebox"><strong id="minutes">00</strong>Minutes</div>
+<div class="timebox"><strong id="seconds">00</strong>Seconds</div>
+
+</div>
+
+<div class="glass">
+<p>
+December 23 is not just another date.
+<br>
+It's the day someone special celebrates another year.
+</p>
+</div>
+
+<button onclick="goTo('gifts')">Continue ✨</button>
+
+</section>
+
+<!-- CHAPTER 3 -->
+
+<section class="chapter" id="gifts">
+
+<h2>Seven Mystery Gifts 🎁</h2>
+
+<p>Every gift has a little surprise.</p>
+
+<br>
+
+<div class="gift-grid">
+
+<button class="gift" onclick="gift(0)">🎁</button>
+<button class="gift" onclick="gift(1)">🎀</button>
+<button class="gift" onclick="gift(2)">💝</button>
+<button class="gift" onclick="gift(3)">🌸</button>
+<button class="gift" onclick="gift(4)">🦋</button>
+<button class="gift" onclick="gift(5)">⭐</button>
+<button class="gift" onclick="gift(6)">👑</button>
+
+</div>
+
+<br>
+
+<div class="glass hidden" id="giftMessage">
+<p class="message" id="giftText"></p>
+</div>
+
+<button onclick="goTo('wishes')">Next Chapter 💗</button>
+
+</section>
+
+<!-- CHAPTER 4 -->
+
+<section class="chapter" id="wishes">
+
+<h2>23 Wishes For You 🌷</h2>
+
+<p>Because you deserve 23 beautiful wishes.</p>
+
+<br>
+
+<div class="wishes" id="wishGrid"></div>
+
+<button onclick="goTo('messages')">Continue 💌</button>
+
+</section>
+
+<!-- CHAPTER 5 -->
+
+<section class="chapter" id="messages">
+
+<h2>A Little Reminder 💗</h2>
+
+<div class="glass">
+
+<p class="message" id="randomMessage">
+Tap the button for a little surprise.
+</p>
+
+<button onclick="newMessage()">Surprise Me ✨</button>
+
+</div>
+
+<br>
+
+<button onclick="goTo('quiz')">Next Chapter 🎀</button>
+
+</section>
+
+<!-- CHAPTER 6 -->
+
+<section class="chapter" id="quiz">
+
+<h2>Birthday Quiz 🧸</h2>
+
+<div class="glass">
+
+<p id="question">Are you ready for your birthday?</p>
+
+<div id="answers">
+
+<button onclick="answer('yes')">Of course! 💗</button>
+<button onclick="answer('no')">Not yet 😂</button>
+
+</div>
+
+<p id="quizResult"></p>
+
+</div>
+
+<button onclick="goTo('game')">Next Chapter ⭐</button>
+
+</section>
+
+<!-- CHAPTER 7 -->
+
+<section class="chapter" id="game">
+
+<h2>Catch The Stars ⭐</h2>
+
+<p>Tap 5 stars to complete your challenge!</p>
+
+<h3>Score: <span id="score">0</span>/5</h3>
+
+<div class="glass" style="height:230px;position:relative;overflow:hidden" id="gameArea">
+
+<button id="gameStar" class="game-star" onclick="catchStar()">⭐</button>
+
+</div>
+
+<p id="gameResult"></p>
+
+<button onclick="startGame()">Play Again 🔄</button>
+
+<button onclick="goTo('garden')">Continue 🌸</button>
+
+</section>
+
+<!-- CHAPTER 8 -->
+
+<section class="chapter" id="garden">
+
+<h2>Your Magical Garden 🌸</h2>
+
+<p>Tap the flowers to discover little wishes.</p>
+
+<div class="glass">
+
+<div style="font-size:55px">
+
+<span onclick="flower(0)">🌷</span>
+<span onclick="flower(1)">🌸</span>
+<span onclick="flower(2)">🌹</span>
+<span onclick="flower(3)">🌻</span>
+
+</div>
+
+<p id="flowerText">Choose a flower!</p>
+
+</div>
+
+<button onclick="goTo('secret')">Find A Secret 🦋</button>
+
+</section>
+
+<!-- CHAPTER 9 -->
+
+<section class="chapter" id="secret">
+
+<h2>A Secret For You 🌙</h2>
+
+<div class="glass">
+
+<p>Something is hidden inside this little heart.</p>
+
+<button onclick="revealSecret()">💗 Tap My Heart 💗</button>
+
+<p id="secretText"></p>
+
+</div>
+
+<button onclick="goTo('letter')">One More Thing 💌</button>
+
+</section>
+
+<!-- CHAPTER 10 -->
+
+<section class="chapter" id="letter">
+
+<h2>A Letter For You 💌</h2>
+
+<div class="glass">
+
+<p class="message">
+
+Dear Naima,
+
+<br><br>
+
+Happy Birthday!
+
+I hope this new chapter of your life brings you endless happiness, beautiful opportunities, good health and success.
+
+Keep smiling, keep dreaming and never stop being yourself.
+
+May your future be filled with wonderful moments.
+
+<br><br>
+
+With lots of love,
+
+Your brother ❤️
+
+</p>
+
+</div>
+
+<button onclick="goTo('finale')">The Final Surprise 🎂</button>
+
+</section>
+
+<!-- CHAPTER 11 -->
+
+<section class="chapter" id="finale">
+
+<p>✨ The moment we've been waiting for ✨</p>
+
+<h1>HAPPY BIRTHDAY!</h1>
+
+<div class="cake">🎂</div>
+
+<h2>NAIMA 🎀</h2>
+
+<p>Make a birthday wish!</p>
+
+<button onclick="celebrate()">Blow Out The Candles 🕯️</button>
+
+<p id="finalMessage"></p>
+
+<button onclick="fireworks()">Launch Fireworks 🎆</button>
+
+<button onclick="replay()">Replay Adventure 🔄</button>
+
+</section>
+
+<footer>
+Made with 💗 especially for Naima.
+<br>
+December 23 🎂
+</footer>
+
+<script>
+
+// NAVIGATION
+
+function goTo(id) {
+ document.getElementById(id).scrollIntoView({
+  behavior:'smooth'
+ });
+}
+
+// OPENING
+
+function openEnvelope() {
+ document.getElementById('openingLetter').classList.remove('hidden');
+}
+
+// COUNTDOWN
+
+function updateCountdown() {
+
+ const now = new Date();
+
+ let target = new Date(
+  now.getFullYear(),11,23,0,0,0
+ );
+
+ if(now > target) {
+  target = new Date(now.getFullYear()+1,11,23,0,0,0);
+ }
+
+ const diff = target-now;
+
+ const units = {
+  days:86400000,
+  hours:3600000,
+  minutes:60000,
+  seconds:1000
+ };
+
+ let remaining=diff;
+
+ for(const id in units) {
+  const value=Math.floor(remaining/units[id]);
+  document.getElementById(id).textContent=
+   String(value).padStart(2,'0');
+  remaining-=value*units[id];
+ }
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+// GIFTS
+
+const gifts = [
+ "May your dreams become beautiful realities. 💗",
+ "Keep smiling, idiot! 😂",
+ "You deserve happiness every single day. 🌸",
+ "May your future shine brighter than the stars. ⭐",
+ "Never stop believing in yourself. 🦋",
+ "Wishing you endless success and blessings. 🎀",
+ "The biggest gift is another beautiful year of life. Happy Birthday! 👑"
+];
+
+function gift(i) {
+ document.getElementById('giftMessage').classList.remove('hidden');
+ document.getElementById('giftText').textContent=gifts[i];
+}
+
+// 23 WISHES
+
+const wishes = [
+ "Endless happiness 💗",
+ "Beautiful memories 🌸",
+ "Good health 🌷",
+ "Wonderful adventures 🦋",
+ "Dreams come true ⭐",
+ "Success always 👑",
+ "Peace of mind 🕊️",
+ "True friendships 💕",
+ "Beautiful opportunities 🌈",
+ "Confidence always ✨",
+ "Lots of laughter 😂",
+ "Strength every day 💪",
+ "A bright future 🌟",
+ "Endless blessings 🙏",
+ "New experiences 🌍",
+ "Courage to dream 💫",
+ "Love and kindness 💗",
+ "A joyful heart 🌷",
+ "Amazing achievements 🏆",
+ "A beautiful journey 🎀",
+ "Good luck always 🍀",
+ "Happiness every day 🌸",
+ "A wonderful year ahead 🎂"
+];
+
+const grid=document.getElementById('wishGrid');
+
+wishes.forEach((wish,i)=>{
+ const el=document.createElement('div');
+ el.className='wish';
+ el.textContent=(i+1)+". "+wish;
+ grid.appendChild(el);
+});
+
+// RANDOM MESSAGES
+
+const messages=[
+ "You are capable of wonderful things. 💗",
+ "Never forget how special you are. 🌸",
+ "Keep chasing your dreams. ⭐",
+ "The world has so many beautiful things waiting for you. 🦋",
+ "Keep smiling, idiot! 😂",
+ "Your happiness matters. 🎀",
+ "May every tomorrow bring something beautiful. 🌷"
+];
+
+function newMessage() {
+ const index=Math.floor(Math.random()*messages.length);
+ document.getElementById('randomMessage').textContent=messages[index];
+}
+
+// QUIZ
+
+function answer(value) {
+ document.getElementById('quizResult').textContent=
+ value==='yes'
+ ? "That's the spirit! Let's celebrate! 🎉"
+ : "Haha! Get ready, birthday girl! 😂";
+}
+
+// STAR GAME
+
+let score=0;
+
+function moveStar() {
+ const area=document.getElementById('gameArea');
+ const star=document.getElementById('gameStar');
+
+ const maxX=area.clientWidth-55;
+ const maxY=area.clientHeight-65;
+
+ star.style.left=Math.random()*maxX+'px';
+ star.style.top=Math.random()*maxY+'px';
+}
+
+function catchStar() {
+ if(score>=5)return;
+
+ score++;
+
+ document.getElementById('score').textContent=score;
+
+ if(score===5) {
+  document.getElementById('gameResult').textContent=
+   "Amazing! You caught all 5 stars! ⭐";
+ } else {
+  moveStar();
+ }
+}
+
+function startGame() {
+ score=0;
+ document.getElementById('score').textContent=0;
+ document.getElementById('gameResult').textContent='';
+ moveStar();
+}
+
+moveStar();
+
+// FLOWERS
+
+const flowerMessages=[
+ "May happiness bloom in your life. 🌷",
+ "May your days be colourful. 🌸",
+ "May you always find reasons to smile. 🌹",
+ "May your future be bright. 🌻"
+];
+
+function flower(i) {
+ document.getElementById('flowerText').textContent=flowerMessages[i];
+}
+
+// SECRET
+
+function revealSecret() {
+ document.getElementById('secretText').textContent=
+ "Hey, Idiot! 😂 Never stop smiling. You deserve a beautiful life filled with happiness, love and success. ❤️";
+}
+
+// FIREWORKS
+
+function celebrate() {
+ document.getElementById('finalMessage').textContent=
+ "HAPPY BIRTHDAY NAIMA! 🎉 May all your wishes come true!";
+
+ fireworks();
+}
+
+function fireworks() {
+ const container=document.getElementById('confetti');
+
+ for(let i=0;i<100;i++) {
+  const piece=document.createElement('div');
+
+  piece.textContent=['✨','🎊','💗','⭐','🎉'][Math.floor(Math.random()*5)];
+
+  piece.style.position='absolute';
+  piece.style.left=Math.random()*100+'vw';
+  piece.style.top='-30px';
+  piece.style.fontSize=(12+Math.random()*22)+'px';
+  piece.style.transition='transform 3s linear, opacity 3s';
+
+  container.appendChild(piece);
+
+  requestAnimationFrame(()=>{
+   piece.style.transform=`translateY(${window.innerHeight+100}px) rotate(${Math.random()*700}deg)`;
+   piece.style.opacity='0';
+  });
+
+  setTimeout(()=>piece.remove(),3200);
+ }
+}
+
+// FLOATING BALLOONS
+
+function balloon() {
+ const b=document.createElement('div');
+
+ b.className='balloon';
+ b.textContent=['🎈','🎀','🦋','💗','🌸'][Math.floor(Math.random()*5)];
+ b.style.left=Math.random()*100+'vw';
+ b.style.animationDuration=(8+Math.random()*8)+'s';
+
+ document.body.appendChild(b);
+
+ setTimeout(()=>b.remove(),17000);
+}
+
+setInterval(balloon,1200);
+
+// STARS
+
+for(let i=0;i<65;i++) {
+ const s=document.createElement('div');
+
+ s.className='star';
+ s.textContent='✦';
+ s.style.left=Math.random()*100+'vw';
+ s.style.top=Math.random()*100+'vh';
+ s.style.fontSize=(7+Math.random()*13)+'px';
+ s.style.animationDelay=Math.random()*3+'s';
+
+ document.getElementById('stars').appendChild(s);
+}
+
+// PROGRESS
+
+window.addEventListener('scroll',()=>{
+ const total=document.documentElement.scrollHeight-window.innerHeight;
+ const percent=total>0?(window.scrollY/total)*100:0;
+
+ document.getElementById('progress').style.width=percent+'%';
+});
+
+// MUSIC: SYNTHESIZED HAPPY BIRTHDAY MELODY
+
+let audioContext=null;
+let musicTimer=null;
+let musicPlaying=false;
+
+const melody=[
+ [392,0.35],[392,0.35],[440,0.7],[392,0.7],[523,0.7],[494,1],
+ [392,0.35],[392,0.35],[440,0.7],[392,0.7],[587,0.7],[523,1],
+ [392,0.35],[392,0.35],[784,0.7],[659,0.7],[523,0.7],[494,0.7],[440,1],
+ [698,0.35],[698,0.35],[659,0.7],[523,0.7],[587,0.7],[523,1]
+];
+
+async function toggleMusic() {
+
+ if(musicPlaying) {
+  clearTimeout(musicTimer);
+  musicPlaying=false;
+  document.getElementById('musicBtn').textContent='🎵 Music OFF';
+  return;
+ }
+
+ const AudioCtx=window.AudioContext||window.webkitAudioContext;
+
+ if(!AudioCtx) {
+  alert('Audio is not supported in this browser.');
+  return;
+ }
+
+ if(!audioContext)audioContext=new AudioCtx();
+
+ await audioContext.resume();
+
+ musicPlaying=true;
+ document.getElementById('musicBtn').textContent='🎵 Music ON';
+
+ let index=0;
+
+ function playNote() {
+  if(!musicPlaying)return;
+
+  const [frequency,duration]=melody[index];
+
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+
+  osc.type='sine';
+  osc.frequency.value=frequency;
+
+  gain.gain.setValueAtTime(.0001,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.13,audioContext.currentTime+.03);
+  gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+duration-.03);
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+
+  osc.start();
+  osc.stop(audioContext.currentTime+duration);
+
+  index=(index+1)%melody.length;
+
+  musicTimer=setTimeout(playNote,duration*1000);
+ }
+
+ playNote();
+}
+
+// REPLAY
+
+function replay() {
+ window.scrollTo({
+  top:0,
+  behavior:'smooth'
+ });
+}
+
+</script>
+
+</body>
+</html>
